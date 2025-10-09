@@ -1,3 +1,7 @@
+package entities;
+
+import enums.VehicleType;
+
 public class Vehicle {
     private int id;
     private String brand;
@@ -101,7 +105,7 @@ public class Vehicle {
 
     @Override
     public String toString() {
-        return "Vehicle{" +
+        return "entities.Vehicle{" +
                 "id=" + id +
                 ", marka='" + brand + '\'' +
                 ", model='" + model + '\'' +

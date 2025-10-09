@@ -1,4 +1,10 @@
+package dao;
+
 import java.util.*;
+
+import entities.Vehicle;
+import enums.VehicleType;
+import util.MyDbConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

@@ -1,3 +1,7 @@
+package entities;
+
+import enums.ReservationStatus;
+
 import java.time.LocalDateTime;
 
 public class Reservation {
@@ -94,7 +98,7 @@ public class Reservation {
 
     @Override
     public String toString() {
-        return "Reservation{" +
+        return "entities.Reservation{" +
                 "id=" + id +
                 ", isim='" + fullName + '\'' +
                 ", araç id=" + vehicleId +

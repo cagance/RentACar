@@ -1,4 +1,19 @@
+package ui;
+
 import java.util.*;
+
+import dao.ReservationDao;
+import dao.UserDao;
+import dao.VehicleDao;
+import entities.Reservation;
+import entities.User;
+import entities.Vehicle;
+import enums.CustomerType;
+import enums.UserRole;
+import enums.VehicleType;
+import util.ErrorMessages;
+import util.PasswordHashing;
+import util.Session;
 
 import java.sql.SQLException;
 import java.time.LocalDateTime;
@@ -108,9 +123,9 @@ public class UserUI {
             Session.setId(user.getId());
 
             switch (user.getUserRole()){
-                case ADMIN -> adminUI();
+                case UserRole.ADMIN -> adminUI();
                 //Todo - Customer işlemleri
-                case CUSTOMER -> customerUI();
+                case UserRole.CUSTOMER -> customerUI();
             }
 
         } catch (SQLException e) {
@@ -246,7 +261,7 @@ public class UserUI {
 
         ReservationDao reservationDao = new ReservationDao();
         try {
-            reservationDao.create(id,Session.getId(),startDate,finishDate,amount);
+            reservationDao.create(id, Session.getId(),startDate,finishDate,amount);
         } catch (SQLException e) {
             System.out.println(ErrorMessages.DONT_INSERT);
         }

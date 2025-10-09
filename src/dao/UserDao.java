@@ -1,3 +1,10 @@
+package dao;
+
+import entities.User;
+import enums.CustomerType;
+import enums.UserRole;
+import util.MyDbConnection;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

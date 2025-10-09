@@ -1,3 +1,8 @@
+package entities;
+
+import enums.CustomerType;
+import enums.UserRole;
+
 public class User {
     private int id;
     private String firstName;

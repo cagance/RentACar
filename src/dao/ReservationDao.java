@@ -1,4 +1,13 @@
+package dao;
+
 import java.util.*;
+
+import entities.Reservation;
+import entities.User;
+import entities.Vehicle;
+import enums.CustomerType;
+import enums.ReservationStatus;
+import util.MyDbConnection;
 
 import java.sql.*;
 import java.time.Duration;
@@ -63,7 +72,7 @@ public class ReservationDao {
         psDate.setTimestamp(3,Timestamp.valueOf(startDate));
         psDate.setTimestamp(4,Timestamp.valueOf(finishDate));
         psDate.setInt(5,vehicleId);
-        psDate.setInt(6,ReservationStatus.CANCELED.ordinal());
+        psDate.setInt(6, ReservationStatus.CANCELED.ordinal());
 
         ResultSet resultSet = psDate.executeQuery();
         if (resultSet.next()){
@@ -174,7 +183,7 @@ public class ReservationDao {
         PreparedStatement ps = connection.prepareStatement(sql);
 
         ps.setInt(1,userId);
-        ps.setInt(2,ReservationStatus.CANCELED.ordinal());
+        ps.setInt(2, ReservationStatus.CANCELED.ordinal());
         ps.setTimestamp(3,Timestamp.valueOf(LocalDateTime.now()));
         ps.setTimestamp(4,Timestamp.valueOf(LocalDateTime.now()));
 
@@ -263,7 +272,7 @@ public class ReservationDao {
                 """;
 
         PreparedStatement updatePs = connection.prepareStatement(update);
-        updatePs.setInt(1,ReservationStatus.CANCELED.ordinal());
+        updatePs.setInt(1, ReservationStatus.CANCELED.ordinal());
         updatePs.setInt(2,reservationId);
         updatePs.executeUpdate();
         System.out.println("Reservastion İptal Edildi!");
